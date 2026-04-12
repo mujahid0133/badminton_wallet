@@ -20,7 +20,8 @@ A dead-simple app to replace a Google Sheet for tracking badminton shuttle expen
 ## Goals
 - Make it as simple to use as a Google Sheet, but automated for math.
 - Keep a clear, timestamped history of who paid what and what was deducted.
-- Let players open the app to see their current balance. 
+- Let players open the app to their "Player Dashboard" to see their current balance at any time.
+- Provide an "Admin Dashboard" where the Admin can execute payments and deductions.
 - Allow balances to go negative if a player plays without having enough money (just show it in red so the admin can say "pay to play").
 
 ## Non-Goals (Out of Scope)

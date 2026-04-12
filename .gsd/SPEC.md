@@ -3,31 +3,26 @@
 > **Status**: `FINALIZED`
 
 ## Vision
-The Shuttle Wallet System is a fast, simple mobile application to manage shared sports expenses using a prepaid wallet and usage-based deduction model, ensuring fair cost distribution based on actual shuttle usage per session without manual money collection.
+A dead-simple app to replace a Google Sheet for tracking badminton shuttle expenses. It acts as a ledger to record when players pay money, and deducts from their balance when they play. 
+
+## Core Mechanics
+1. **Adding Money (Ledger)**: Admin manually enters when someone pays money (e.g., "Mujahid paid Rs. 1000"). This shows up with a timestamp.
+2. **Deducting Money (Playing)**: Admin selects the players who played, enters the total shuttle cost for that game (e.g., 2 shuttles = Rs. 600), and the app divides the cost and deducts it from the selected players (e.g., Rs. 100 deducted from 6 players). 
+3. **Buying Shuttles**: Handled manually outside the app. The app ONLY tracks the players' balances based on money paid and shuttles consumed.
 
 ## Goals
-1. Auto-deduct shuttle costs from players based strictly on their selection per shuttle.
-2. Provide real-time, transparent balance visibility for all players to eliminate disputes.
-3. Keep the shuttle entry process under 5 seconds with zero complex data entry.
+- Make it as simple to use as a Google Sheet, but automated for math.
+- Keep a clear, timestamped history of who paid what and what was deducted.
+- Let players open the app to see their current balance. 
+- Allow balances to go negative if a player plays without having enough money (just show it in red so the admin can say "pay to play").
 
 ## Non-Goals (Out of Scope)
-- Push notifications
-- Payment gateway integrations (Easypaisa/JazzCash)
-- Complex session or split customization analytics
-- Offline sync optimization (relying on default Firestore cache is fine)
-- Advanced Authentication (Start with simple Email/Password; Admin is hardcoded)
-
-## Users
-- **Admin**: An organizer (hardcoded for MVP) who curates the session, adds shuttle usage, selects players, and tops up balances.
-- **Player**: A participant who can log in to view their balance, top-ups, and shuttle deductions.
-
-## Constraints
-- **Technical**: Flutter for frontend (iOS/Android), Firebase for Auth & Firestore for data. Package name must be `com.badminton.shuttlewallet`.
-- **Scope**: Must remain strictly within MVP bounds (no feature creep).
-- **UX**: Shuttle entry must take < 5 seconds and involve multi-selection. The app must never block operations for negative balances; instead, it should visually indicate (e.g., in red) balances below Rs. 0.
+- No complicated session tracking or buying inventory.
+- No payment gateway integrations.
+- Hardcoded admin for now (no complex role systems).
+- No complex authentication (simple database pulling / basic login).
 
 ## Success Criteria
-- [ ] Admin can add a shuttle and select players in under 5 seconds.
-- [ ] Users can view their correct usage-based deduction per shuttle.
-- [ ] Admin can top-up user balances.
-- [ ] System accurately displays transaction history and visually warns on negative balances (no blocking).
+- [ ] Admin can add a "Payment Received" entry.
+- [ ] Admin can select players and add a "Game Deduction".
+- [ ] Everyone sees their correct, updated balance instantly.

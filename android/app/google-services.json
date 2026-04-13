@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "889543796960",
+    "project_id": "badmintonwallet",
+    "storage_bucket": "badmintonwallet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:889543796960:android:3c85ae754b903ec4bcc885",
+        "android_client_info": {
+          "package_name": "com.badminton.shuttlewallet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAsT-g14DC_tgTLS6eS1v7NtqcfOJDA2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

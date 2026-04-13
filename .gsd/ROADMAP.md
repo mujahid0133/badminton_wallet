@@ -13,7 +13,7 @@
 ## Phases
 
 ### Phase 1: App Foundation & Database setup
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Setup the Flutter app (`com.badminton.shuttlewallet`) and connect to Firebase. Setup a dead-simple User model (Name, Balance). 
 
 ### Phase 2: Ledger & History UI

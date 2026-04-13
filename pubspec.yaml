@@ -38,6 +38,8 @@ dependencies:
   riverpod: ^3.2.1
   firebase_core: ^4.6.0
   cloud_firestore: ^6.2.0
+  intl: ^0.20.2
+  google_fonts: ^8.0.2
 
 dev_dependencies:
   flutter_test:

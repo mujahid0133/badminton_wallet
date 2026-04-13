@@ -1,4 +1,4 @@
-enum EntryType { payment, deduction }
+enum EntryType { payment, deduction, purchase }
 
 class LedgerEntry {
   final String id;
@@ -6,6 +6,8 @@ class LedgerEntry {
   final double amount;
   final DateTime date;
   final String description;
+  final List<String> affectedPlayerIds;
+  final String? affectedInventoryId;
 
   LedgerEntry({
     required this.id,
@@ -13,25 +15,34 @@ class LedgerEntry {
     required this.amount,
     required this.date,
     required this.description,
+    required this.affectedPlayerIds,
+    this.affectedInventoryId,
   });
 
   factory LedgerEntry.fromJson(Map<String, dynamic> json) {
     return LedgerEntry(
       id: json['id'] ?? '',
-      type: json['type'] == 'payment' ? EntryType.payment : EntryType.deduction,
+      type: EntryType.values.firstWhere(
+        (e) => e.toString() == 'EntryType.${json['type']}',
+        orElse: () => EntryType.payment,
+      ),
       amount: (json['amount'] ?? 0.0).toDouble(),
-      date: json['date'] != null ? DateTime.parse(json['date']) : DateTime.now(),
+      date: DateTime.tryParse(json['date'] ?? '') ?? DateTime.now(),
       description: json['description'] ?? '',
+      affectedPlayerIds: List<String>.from(json['affectedPlayerIds'] ?? []),
+      affectedInventoryId: json['affectedInventoryId'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'type': type == EntryType.payment ? 'payment' : 'deduction',
+      'type': type.toString().split('.').last,
       'amount': amount,
       'date': date.toIso8601String(),
       'description': description,
+      'affectedPlayerIds': affectedPlayerIds,
+      'affectedInventoryId': affectedInventoryId,
     };
   }
 }

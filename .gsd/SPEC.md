@@ -35,3 +35,16 @@ A dead-simple app to replace a Google Sheet for tracking badminton shuttle expen
 - [ ] Admin can select players and add a "Game Deduction".
 - [ ] Admin can handle early departures by rapidly adding separate deductions for different player groups.
 - [ ] Everyone sees their correct, updated balance instantly.
+
+## The "End of Day Check-Out" Rule
+You don't track the exact moment a shuttle dies. You track its primary lifespan to ensure accounting is clean and fast.
+- **Day 1**: Play finishes. A shuttle is 80% used. Admin logs the Rs. 300 shuttle against the players who played that day.
+- **Day 2**: The leftover 80%-used shuttle is used as an off-the-books "warm-up" freebie until it breaks. It is NOT logged on Day 2. A fresh shuttle is pulled, and that fresh one is logged at the end of Day 2.
+- **Rule of Thumb**: Whoever took the "new shine" off the shuttle and used the vast majority of its life gets the bill at the end of that specific day. 
+
+## The 5 Screens Blueprint
+1. **Command Center**: Read-only pulse of the group. Player names left, balances right. Massive FAB for actions.
+2. **Log Shuttle (Money Out)**: 3-Tap UI. Date (auto-today), Cost (Default 300), Tapable Grid of players.
+3. **Add Funds (Money In)**: Dropdown player selector, Quick Chips for amounts, Cash vs Shuttle Box toggle.
+4. **History & Undo**: Chronological feed with delete option to reverse state.
+5. **Manage Players**: Admin-only setup screen to add players to DB.
